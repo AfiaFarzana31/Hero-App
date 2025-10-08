@@ -1,9 +1,10 @@
 import React from "react";
+import EveryApps from "../Components/EveryApps";
 
 const Apps = () => {
   return (
     <div>
-      <h1>Apps</h1>
+      <EveryApps />
     </div>
   );
 };

@@ -1,7 +1,9 @@
 import React from "react";
 import logo from "../assets/logo.png";
+import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
+  const navigate = useNavigate();
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -28,17 +30,20 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 font-semibold rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <a>Home</a>
+              <a onClick={() => navigate("/")}>Home</a>
             </li>
             <li>
-              <a>Apps</a>
+              <a onClick={() => navigate("/apps")}>Apps</a>
             </li>
             <li>
-              <a>Installation</a>
+              <a onClick={() => navigate("/installation")}>Installation</a>
             </li>
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl text-indigo-900 hover:text-purple-400 transition-colors">
+        <a
+          onClick={() => navigate("/")}
+          className="btn btn-ghost text-xl text-indigo-900 hover:text-purple-400 transition-colors"
+        >
           <span>
             <img src={logo} alt="Hero Logo" className="h-6 w-auto" />
           </span>
@@ -48,13 +53,13 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal font-semibold px-1">
           <li>
-            <a>Home</a>
+            <a onClick={() => navigate("/")}>Home</a>
           </li>
           <li>
-            <a>Apps</a>
+            <a onClick={() => navigate("/apps")}>Apps</a>
           </li>
           <li>
-            <a>Installation</a>
+            <a onClick={() => navigate("/installation")}>Installation</a>
           </li>
         </ul>
       </div>

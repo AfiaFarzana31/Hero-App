@@ -1,0 +1,105 @@
+import React, { useMemo, useState } from "react";
+import { appsData } from "../Data/AllAppsData";
+import { useNavigate } from "react-router-dom";
+
+const formatNumberShort = (n) => {
+  if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
+  return `${n}`;
+};
+
+const EveryApps = () => {
+  const [q, setQ] = useState("");
+  const navigate = useNavigate();
+
+  const filtered = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    if (!term) return appsData;
+    return appsData.filter((a) => a.title.toLowerCase().includes(term));
+  }, [q]);
+  return (
+    <div className="py-12 px-4 max-w-7xl mx-auto">
+      {/* Title Section */}
+      <header className="mb-8 text-center">
+        <h1 className="text-3xl md:text-4xl font-bold">Our All Applications</h1>
+        <p className="text-gray-600 mt-2">
+          Explore All Apps on the Market developed by us. We code for Millions.
+        </p>
+      </header>
+
+      {/* Search + States */}
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+        <div className="text-gray-700 font-semibold">
+          <span className="text-xl">({appsData.length})</span>
+          <span className="ml-2 text-lg text-black-500">Apps Found</span>
+        </div>
+
+        <div className="w-full md:w-1/2">
+          <label className="relative block">
+            <span className="sr-only">Search apps</span>
+            <input
+              className="placeholder:italic placeholder:text-gray-400 w-full rounded-lg border border-gray-200 py-3 px-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
+              placeholder="Search apps by title..."
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              type="text"
+            />
+            <button
+              onClick={() => setQ("")}
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-sm text-gray-500"
+            >
+              Clear
+            </button>
+          </label>
+        </div>
+      </div>
+
+      {/* Apps Grid */}
+      {filtered.length === 0 ? (
+        <div className="py-20 text-center text-gray-500">No App Found</div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {filtered.map((app) => (
+            <article
+              key={app.id}
+              onClick={() => navigate("/appdetails")}
+              className="cursor-pointer bg-white rounded-lg p-4 shadow-sm hover:shadow-lg transition flex flex-col"
+            >
+              <div className="flex-shrink-0 flex items-center justify-center">
+                <img
+                  src={app.image}
+                  alt={app.title}
+                  className="w-full h-40 object-contain mb-4"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = "/assets/placeholder.png";
+                  }}
+                />
+              </div>
+
+              <div className="mt-3 flex-1 text-center">
+                <h3 className="text-sm font-semibold text-gray-800">
+                  {app.title}
+                </h3>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between">
+                <div className="flex items-center gap-2 bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">
+                  <i className="fa-solid fa-download"></i>
+                  {formatNumberShort(app.reviews)}
+                </div>
+
+                <div className="flex items-center gap-2 bg-orange-100 text-orange-500 px-3 py-1 rounded-full text-sm font-semibold">
+                  <i className="fa-solid fa-star"></i>
+                  {app.ratingAvg.toFixed(1)}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default EveryApps;
