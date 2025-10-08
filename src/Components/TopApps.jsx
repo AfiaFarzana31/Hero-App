@@ -11,10 +11,7 @@ const formatNumberShort = (n) => {
 const TopApps = () => {
   const navigate = useNavigate();
   return (
-    <div
-      onClick={() => navigate("/appdetails")}
-      className="py-16 px-4 bg-gray-50 text-center"
-    >
+    <div className="py-16 px-4 bg-gray-50 text-center">
       <h2 className="text-3xl font-bold mb-5 text-gray-800">Trending Apps</h2>
       <p className="text-gray-600 mb-8">
         Explore All Trending Apps on the Market developed by us.
@@ -25,7 +22,7 @@ const TopApps = () => {
         {topApps.map((app) => (
           <div
             key={app.id}
-            onClick={() => navigate(`/apps/${app.id}`)}
+            onClick={() => navigate(`/appdetails/${app.id}`)}
             className="cursor-pointer bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition"
           >
             <img

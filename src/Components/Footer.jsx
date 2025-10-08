@@ -1,13 +1,15 @@
 import React from "react";
 import logo from "../assets/logo.png";
+import { useNavigate } from "react-router-dom";
 
 const Footer = () => {
+  const navigate = useNavigate();
   return (
     <footer className="bg-gradient-to-br from-indigo-900 to-slate-900 text-white py-8">
       <div className="max-w-6xl mx-auto px-5 flex flex-cols-2 md:flex-cols-1 justify-between items-center mb-6">
         {/* Logo Section */}
         <a
-          href="#"
+          onClick={() => navigate("/")}
           className="flex items-center align-center gap-2 text-xl hover:text-purple-400 transition-colors"
         >
           <span>

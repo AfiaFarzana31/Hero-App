@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { appsData } from "../Data/AllAppsData";
 import { useNavigate } from "react-router-dom";
 
@@ -17,6 +17,13 @@ const EveryApps = () => {
     if (!term) return appsData;
     return appsData.filter((a) => a.title.toLowerCase().includes(term));
   }, [q]);
+
+  useEffect(() => {
+    if (q.trim() && filtered.length === 0) {
+      navigate("/appError");
+    }
+  }, [filtered, q, navigate]);
+
   return (
     <div className="py-12 px-4 max-w-7xl mx-auto">
       {/* Title Section */}
@@ -37,13 +44,17 @@ const EveryApps = () => {
         <div className="w-full md:w-1/2">
           <label className="relative block">
             <span className="sr-only">Search apps</span>
-            <input
-              className="placeholder:italic placeholder:text-gray-400 w-full rounded-lg border border-gray-200 py-3 px-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
-              placeholder="Search apps by title..."
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              type="text"
-            />
+            <div className="relative w-full md:w-full">
+              <input
+                type="text"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search Apps"
+                className="pl-10 placeholder:text-gray-400 w-full rounded-lg border border-gray-50 py-3 px-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
+              />
+              <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            </div>
+
             <button
               onClick={() => setQ("")}
               className="absolute right-2 top-1/2 -translate-y-1/2 text-sm text-gray-500"
@@ -62,7 +73,7 @@ const EveryApps = () => {
           {filtered.map((app) => (
             <article
               key={app.id}
-              onClick={() => navigate("/appdetails")}
+              onClick={() => navigate(`/appdetails/${app.id}`)}
               className="cursor-pointer bg-white rounded-lg p-4 shadow-sm hover:shadow-lg transition flex flex-col"
             >
               <div className="flex-shrink-0 flex items-center justify-center">
