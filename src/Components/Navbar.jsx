@@ -25,7 +25,7 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            className="menu menu-sm dropdown-content bg-base-100 font-semibold rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
               <a>Home</a>
@@ -38,7 +38,7 @@ const Navbar = () => {
             </li>
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl text-purple-500">
+        <a className="btn btn-ghost text-xl text-indigo-900 hover:text-purple-400 transition-colors">
           <span>
             <img src={logo} alt="Hero Logo" className="h-6 w-auto" />
           </span>

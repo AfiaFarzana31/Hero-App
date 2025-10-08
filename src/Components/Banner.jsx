@@ -3,7 +3,7 @@ import heroImage from "../assets/hero.png";
 
 const Banner = () => {
   return (
-    <div className="bg-gray-100 py-16 px-4 text-center">
+    <div className="bg-gray-100 pt-16 text-center">
       {/* Heading */}
       <h1 className="text-3xl md:text-5xl font-bold text-black mb-4">
         We Build
@@ -12,7 +12,7 @@ const Banner = () => {
       </h1>
 
       {/* Subheading */}
-      <p className="text-base md:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto mb-5 p-3 text-center">
+      <p className="text-sm md:text-base lg:text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto mb-5 p-3 text-center">
         At HERIO.IO, we craft innovative apps designed to make everyday life
         simpler, smarter, and more exciting. Our goal is to turn your ideas into
         digital experiences that truly make an impact.
@@ -45,37 +45,37 @@ const Banner = () => {
           className="mx-auto mt-5 max-w-full h-auto"
         />
       </div>
-      <div className="bg-gradient-to-br from-purple-700 to-purple-500 text-white py-16 px-4 text-center">
+      <div className="bg-gradient-to-br from-purple-200 to-pink-100 text-white py-16 px-4 text-center ">
         {/* Heading */}
-        <h2 className="text-2xl md:text-4xl font-bold mb-4">
+        <h2 className="text-2xl md:text-4xl font-bold mb-10 text-gray-800">
           Trusted By Millions, Built For You
         </h2>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {/* Total Downloads */}
-          <div className="p-6">
-            <p className="text-sm my-4">Total Downloads</p>
-            <h3 className="text-3xl font-bold mb-4">29.6M</h3>
-            <p className="text-xs text-white-300 mt-1">
+        {/* Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {/* Card 1: Downloads */}
+          <div className="rounded-xl p-6 shadow-md bg-gradient-to-br from-indigo-500 to-purple-500 text-white">
+            <p className="text-sm mb-1">Total Downloads</p>
+            <h3 className="text-4xl font-bold mb-2">29.6M</h3>
+            <p className="text-xs text-white/80 mt-1">
               21% More Than Last Month
             </p>
           </div>
 
-          {/* Total Reviews */}
-          <div className="p-6">
-            <p className="text-sm my-4 ">Total Reviews</p>
-            <h3 className="text-3xl font-bold mb-4">906K</h3>
-            <p className="text-xs text-white-300 mt-1">
+          {/* Card 2: Reviews */}
+          <div className="rounded-xl p-6 shadow-md bg-gradient-to-br from-pink-500 to-red-400 text-white">
+            <p className="text-sm mb-1">Total Reviews</p>
+            <h3 className="text-4xl font-bold mb-2">906K</h3>
+            <p className="text-xs text-white/80 mt-1">
               48% More Than Last Month
             </p>
           </div>
 
-          {/* Active Apps */}
-          <div className="p-6 ">
-            <p className="text-sm my-4">Active Apps</p>
-            <h3 className="text-3xl font-bold mb-4">132+</h3>
-            <p className="text-xs text-white-300">31 More Will Launch</p>
+          {/* Card 3: Active Apps */}
+          <div className="rounded-xl p-6 shadow-md bg-gradient-to-br from-green-500 to-teal-400 text-white">
+            <p className="text-sm mb-1">Active Apps</p>
+            <h3 className="text-4xl font-bold mb-2">132+</h3>
+            <p className="text-xs text-white/80 mt-1">31 More Will Launch</p>
           </div>
         </div>
       </div>

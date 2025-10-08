@@ -1,7 +1,44 @@
 import React from "react";
+import logo from "../assets/logo.png";
 
 const Footer = () => {
-  return <div>Footer</div>;
+  return (
+    <footer className="bg-gradient-to-br from-indigo-900 to-slate-900 text-white py-8">
+      <div className="max-w-6xl mx-auto px-5 flex flex-cols-2 md:flex-cols-1 justify-between items-center mb-6">
+        {/* Logo Section */}
+        <a
+          href="#"
+          className="flex items-center align-center gap-2 text-xl hover:text-purple-400 transition-colors"
+        >
+          <span>
+            <img src={logo} alt="Hero Logo" className="h-6 w-auto" />
+          </span>
+          HERO.IO
+        </a>
+
+        {/* Social Links */}
+        <div className="flex flex-col items-center">
+          <p className="mb-2 font-semibold text-sm">Social Links</p>
+          <div className="flex gap-4 text-xl">
+            <a href="#" className="hover:text-purple-400 transition-colors">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="#" className="hover:text-purple-400 transition-colors">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="#" className="hover:text-purple-400 transition-colors">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Copyright */}
+      <div className="text-center text-sm md:text-base py-2 border-t border-gray-200 mx-7">
+        <p>Copyright © 2025 – All rights reserved</p>
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;
