@@ -1,7 +1,16 @@
+import chatgptLogo from "../assets/ChatGPT-Logo.png";
+import tiktokLogo from "../assets/tiktok-logo.jpg";
+import instagramIcon from "../assets/Instagram_icon.png";
+import whatsappIcon from "../assets/whatsapp.png";
+import capcutIcon from "../assets/Capcut.png";
+import telegramIcon from "../assets/telegram.jpg";
+import snapchatLogo from "../assets/snapchat-logo.jpg";
+import threadsIcon from "../assets/Threads.png";
+
 export const topApps = [
   {
     id: 1,
-    image: "/public/asset/ChatGPT-Logo.png",
+    image: chatgptLogo,
     title: "ChatGPT",
     companyName: "OpenAI",
     description: "AI-powered assistant for productivity and learning.",
@@ -19,7 +28,7 @@ export const topApps = [
   },
   {
     id: 2,
-    image: "/public/asset/tiktok-logo.jpg",
+    image: tiktokLogo,
     title: "TikTok",
     companyName: "ByteDance",
     description: "Short-form video platform for creativity and entertainment.",
@@ -37,7 +46,7 @@ export const topApps = [
   },
   {
     id: 3,
-    image: "/public/asset/Instagram_icon.png",
+    image: instagramIcon,
     title: "Instagram",
     companyName: "Meta",
     description: "Photo and video sharing social network.",
@@ -55,7 +64,7 @@ export const topApps = [
   },
   {
     id: 4,
-    image: "/public/asset/whatsapp.png",
+    image: whatsappIcon,
     title: "WhatsApp",
     companyName: "Meta",
     description: "Secure messaging and calling app.",
@@ -73,7 +82,7 @@ export const topApps = [
   },
   {
     id: 5,
-    image: "/public/asset/Capcut.png",
+    image: capcutIcon,
     title: "CapCut",
     companyName: "ByteDance",
     description: "Video editing app with effects and transitions.",
@@ -91,7 +100,7 @@ export const topApps = [
   },
   {
     id: 6,
-    image: "/public/asset/telegram.jpg",
+    image: telegramIcon,
     title: "Telegram",
     companyName: "Telegram FZ-LLC",
     description: "Fast and secure messaging platform.",
@@ -109,7 +118,7 @@ export const topApps = [
   },
   {
     id: 7,
-    image: "/public/asset/snapchat-logo.jpg",
+    image: snapchatLogo,
     title: "Snapchat",
     companyName: "Snap Inc.",
     description: "Messaging app with disappearing photos and stories.",
@@ -127,7 +136,7 @@ export const topApps = [
   },
   {
     id: 8,
-    image: "/public/asset/Threads.png",
+    image: threadsIcon,
     title: "Threads",
     companyName: "Meta",
     description: "Text-based conversation app linked to Instagram.",

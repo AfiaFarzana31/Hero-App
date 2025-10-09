@@ -1,7 +1,28 @@
+import chatgptLogo from "../assets/ChatGPT-Logo.png";
+import tiktokLogo from "../assets/tiktok-logo.jpg";
+import instagramIcon from "../assets/Instagram_icon.png";
+import whatsappIcon from "../assets/whatsapp.png";
+import capcutIcon from "../assets/Capcut.png";
+import telegramIcon from "../assets/telegram.jpg";
+import snapchatLogo from "../assets/snapchat-logo.jpg";
+import threadsIcon from "../assets/Threads.png";
+import forestIcon from "../assets/forest_icon_circle.png";
+import smPlanIcon from "../assets/smPlan.png";
+import flipIcon from "../assets/Flip.png";
+import pomocatIcon from "../assets/pomocat.png";
+import timePlannerIcon from "../assets/timeplanner.png";
+import morningHabitsIcon from "../assets/morninghabits.png";
+import focusPlantIcon from "../assets/focusplant.png";
+import alarmyIcon from "../assets/alarmy.png";
+import swiftTubeIcon from "../assets/SwiftTube.jpeg";
+import focusTimerIcon from "../assets/focustimer.jpg";
+import habitTrackerIcon from "../assets/HabitTracker.png";
+import timeLoggerIcon from "../assets/Timelogger.png";
+
 export const appsData = [
   {
     id: 1,
-    image: "/public/asset/ChatGPT-Logo.png",
+    image: chatgptLogo,
     title: "ChatGPT",
     companyName: "OpenAI",
     description:
@@ -20,7 +41,7 @@ export const appsData = [
   },
   {
     id: 2,
-    image: "/public/asset/tiktok-logo.jpg",
+    image: tiktokLogo,
     title: "TikTok",
     companyName: "ByteDance",
     description:
@@ -39,7 +60,7 @@ export const appsData = [
   },
   {
     id: 3,
-    image: "/public/asset/Instagram_icon.png",
+    image: instagramIcon,
     title: "Instagram",
     companyName: "Meta",
     description:
@@ -58,7 +79,7 @@ export const appsData = [
   },
   {
     id: 4,
-    image: "/public/asset/whatsapp.png",
+    image: whatsappIcon,
     title: "WhatsApp",
     companyName: "Meta",
     description:
@@ -77,7 +98,7 @@ export const appsData = [
   },
   {
     id: 5,
-    image: "/public/asset/Capcut.png",
+    image: capcutIcon,
     title: "CapCut",
     companyName: "ByteDance",
     description:
@@ -96,7 +117,7 @@ export const appsData = [
   },
   {
     id: 6,
-    image: "/public/asset/telegram.jpg",
+    image: telegramIcon,
     title: "Telegram",
     companyName: "Telegram FZ-LLC",
     description:
@@ -115,7 +136,7 @@ export const appsData = [
   },
   {
     id: 7,
-    image: "/public/asset/snapchat-logo.jpg",
+    image: snapchatLogo,
     title: "Snapchat",
     companyName: "Snap Inc.",
     description:
@@ -134,7 +155,7 @@ export const appsData = [
   },
   {
     id: 8,
-    image: "/public/asset/Threads.png",
+    image: threadsIcon,
     title: "Threads",
     companyName: "Meta",
     description:
@@ -153,7 +174,7 @@ export const appsData = [
   },
   {
     id: 9,
-    image: "/public/asset/forest_icon_circle.png",
+    image: forestIcon,
     title: "Forest: Focus For Productivity",
     companyName: "GreenTech",
     description:
@@ -172,7 +193,7 @@ export const appsData = [
   },
   {
     id: 10,
-    image: "/public/asset/smPlan.png",
+    image: smPlanIcon,
     title: "SmPlan: ToDo List With Reminder",
     companyName: "Planly",
     description:
@@ -191,7 +212,7 @@ export const appsData = [
   },
   {
     id: 11,
-    image: "/public/asset/Flip.png",
+    image: flipIcon,
     title: "FLIP - Focus Timer For Study",
     companyName: "StudyFlow",
     description:
@@ -210,7 +231,7 @@ export const appsData = [
   },
   {
     id: 12,
-    image: "/public/asset/pomocat.png",
+    image: pomocatIcon,
     title: "Pomocat - Cute Pomodoro Timer",
     companyName: "CuteApps",
     description:
@@ -229,7 +250,7 @@ export const appsData = [
   },
   {
     id: 13,
-    image: "/public/asset/timeplanner.png",
+    image: timePlannerIcon,
     title: "Time Planner: Schedule & Tasks",
     companyName: "PlannerLab",
     description:
@@ -248,7 +269,7 @@ export const appsData = [
   },
   {
     id: 14,
-    image: "/public/asset/morninghabits.png",
+    image: morningHabitsIcon,
     title: "Morning Habits - Daily Routine",
     companyName: "Habitory",
     description:
@@ -267,7 +288,7 @@ export const appsData = [
   },
   {
     id: 15,
-    image: "/public/asset/focusplant.png",
+    image: focusPlantIcon,
     title: "Focus Plant: Pomodoro Forest",
     companyName: "GreenTech",
     description:
@@ -286,7 +307,7 @@ export const appsData = [
   },
   {
     id: 16,
-    image: "/public/asset/alarmy.png",
+    image: alarmyIcon,
     title: "Alarmy - Alarm Clock & Sleep",
     companyName: "WakeTech",
     description:
@@ -305,7 +326,7 @@ export const appsData = [
   },
   {
     id: 17,
-    image: "/public/asset/SwiftTube.jpeg",
+    image: swiftTubeIcon,
     title: "SwiftTube: Video Watchlist",
     companyName: "MediaTools",
     description:
@@ -324,7 +345,7 @@ export const appsData = [
   },
   {
     id: 18,
-    image: "/public/asset/focustimer.jpg",
+    image: focusTimerIcon,
     title: "Focus Timer: Deep Work",
     companyName: "FocusWorks",
     description:
@@ -343,7 +364,7 @@ export const appsData = [
   },
   {
     id: 19,
-    image: "/public/asset/HabitTracker.png",
+    image: habitTrackerIcon,
     title: "HabitBuilder: Streaks",
     companyName: "Routines Inc",
     description:
@@ -362,7 +383,7 @@ export const appsData = [
   },
   {
     id: 20,
-    image: "/public/asset/Timelogger.png",
+    image: timeLoggerIcon,
     title: "Time Logger: Productivity",
     companyName: "WorkMetrics",
     description:
