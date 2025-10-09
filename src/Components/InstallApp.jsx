@@ -40,11 +40,11 @@ const MyInstallation = () => {
           <span className="text-xl">{installedApps.length}</span>
           <span className="ml-2 text-lg text-black-500">Apps Found</span>
         </div>
-        <div>
+        <div className="w-full md:w-auto">
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value)}
-            className="border border-gray-300 rounded px-4 py-2 text-sm focus:ring-2 focus:ring-purple-300"
+            className="w-full md:w-auto border border-gray-300 rounded px-4 py-2 text-sm focus:ring-2 focus:ring-purple-300"
           >
             <option value="high">Sort by Size: High-Low</option>
             <option value="low">Sort by Size: Low-High</option>
@@ -62,13 +62,13 @@ const MyInstallation = () => {
           {sortedApps.map((app) => (
             <div
               key={app.id}
-              className="bg-white rounded-xl shadow-md p-4 flex items-center justify-between hover:shadow-lg transition"
+              className="bg-white rounded-xl shadow-md p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 hover:shadow-lg transition"
             >
               {/* App Image */}
               <img
                 src={app.image}
                 alt={app.title}
-                className="w-24 h-24 object-contain bg-gray-100 rounded-lg p-2"
+                className="w-20 h-20 sm:w-24 sm:h-24 object-contain bg-gray-100 rounded-lg p-2 mx-auto sm:mx-0"
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.src = "/assets/placeholder.png";
@@ -76,11 +76,11 @@ const MyInstallation = () => {
               />
 
               {/* App Info */}
-              <div className="flex-1 px-6">
+              <div className="flex-1 text-center sm:text-left px-2 sm:px-6">
                 <h3 className="text-lg font-semibold text-gray-800 mb-1">
                   {app.title}
                 </h3>
-                <div className="flex gap-6 text-sm text-gray-600 font-medium">
+                <div className="flex flex-wrap justify-center sm:justify-start gap-4 text-sm text-gray-600 font-medium">
                   <span className="flex items-center gap-1">
                     <i className="fa-solid fa-download text-green-600"></i>
                     {formatNumberShort(app.downloads)}
@@ -97,12 +97,14 @@ const MyInstallation = () => {
               </div>
 
               {/* Uninstall Button */}
-              <button
-                onClick={() => handleUninstall(app.id, app.title)}
-                className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-xl text-sm font-semibold"
-              >
-                Uninstall
-              </button>
+              <div className="text-center sm:text-right">
+                <button
+                  onClick={() => handleUninstall(app.id, app.title)}
+                  className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-xl text-sm font-semibold w-full sm:w-auto"
+                >
+                  Uninstall
+                </button>
+              </div>
             </div>
           ))}
         </div>
