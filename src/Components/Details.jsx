@@ -4,6 +4,8 @@ import { appsData } from "../Data/AllAppsData";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useInstalledApps } from "../hooks/useInstalledApps";
+import reviewIcon from "../assets/icon-review.png";
+
 import {
   BarChart,
   Bar,
@@ -13,6 +15,12 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
+
+const formatNumberShort = (n) => {
+  if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
+  return `${n}`;
+};
 
 // ✅ Reusable Install Button
 const InstallButton = ({ app }) => {
@@ -27,13 +35,16 @@ const InstallButton = ({ app }) => {
     <button
       onClick={handleInstall}
       disabled={isInstalled(app.id)}
-      className={`mt-4 px-6 py-2 rounded-full font-semibold transition ${
+      className={`mt-4 px-6 py-2 font-semibold transition ${
         isInstalled(app.id)
           ? "bg-gray-400 text-white cursor-not-allowed"
-          : "bg-purple-600 hover:bg-purple-700 text-white"
+          : "btn bg-gradient-to-br from-purple-700 to-purple-400 gap-2 hover:bg-purple-700 text-white font-semibold rounded-1/2  py-2 px-6 transition"
       }`}
     >
-      {isInstalled(app.id) ? "Installed" : "Install"}
+      <div className="">
+        <span>{isInstalled(app.id) ? "Installed" : "Install Now"}</span>
+        <span className="text-sm text-white/80">({app.size} MB)</span>
+      </div>
     </button>
   );
 };
@@ -61,24 +72,48 @@ const Details = () => {
         />
         <div className="flex-1">
           <h1 className="text-3xl font-bold text-gray-800 mb-2">{app.title}</h1>
-          <p className="text-sm text-gray-500 mb-1">By {app.companyName}</p>
-          <div className="flex gap-4 text-sm text-gray-600 font-medium mt-2">
-            <span>⭐ {app.ratingAvg.toFixed(1)}</span>
-            <span>📥 {app.downloads.toLocaleString()} downloads</span>
-            <span>📝 {app.reviews.toLocaleString()} reviews</span>
-            <span>💾 {app.size} MB</span>
+          <p className="text-sm text-gray-500 mb-1">
+            By{" "}
+            <span className="text-purple-600 font-semibold">
+              {app.companyName}
+            </span>{" "}
+          </p>
+
+          <div className="flex gap-10 text-sm mt-2">
+            <div className="flex flex-col py-4">
+              <i className="fa-solid fa-download  text-green-600"></i>{" "}
+              <p className="font-semibold text-gray-600"> Downloads</p>
+              <span className="font-bold text-black-500 text-xl">
+                {formatNumberShort(app.downloads)}
+              </span>
+            </div>
+            <div className="flex flex-col py-4 ">
+              <i className="fa-solid fa-star  text-orange-500"></i>
+              <p className="font-semibold text-gray-600">Average Ratings</p>
+              <span className="font-bold text-black-500 text-xl">
+                {app.ratingAvg.toFixed(1)}
+              </span>
+            </div>
+            <div className="flex flex-col py-4 ">
+              <img
+                src={reviewIcon}
+                alt="Review Icon"
+                className="w-4 h-4 inline-block"
+              />
+              <p className="font-semibold text-gray-600"> Total Reviews</p>
+              <span className="font-bold text-black-500 text-xl">
+                {formatNumberShort(app.reviews)}
+              </span>
+            </div>
           </div>
 
-          {/* ✅ Use InstallButton here */}
           <InstallButton app={app} />
         </div>
       </div>
 
       {/* Review Chart */}
       <div className="mb-10">
-        <h2 className="text-xl font-bold text-gray-800 mb-4">
-          App Review Breakdown
-        </h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-4">Ratings</h2>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart
             data={app.ratings}
@@ -95,9 +130,7 @@ const Details = () => {
 
       {/* Description */}
       <div>
-        <h2 className="text-xl font-bold text-gray-800 mb-4">
-          App Description
-        </h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-4">Description</h2>
         <p className="text-gray-700 leading-relaxed text-sm md:text-base">
           {app.description}
         </p>

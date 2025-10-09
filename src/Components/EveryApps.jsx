@@ -11,6 +11,7 @@ const formatNumberShort = (n) => {
 const EveryApps = () => {
   const [q, setQ] = useState("");
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -48,7 +49,16 @@ const EveryApps = () => {
               <input
                 type="text"
                 value={q}
-                onChange={(e) => setQ(e.target.value)}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setQ(value);
+                  setLoading(true);
+
+                  // Simulate async filtering delay
+                  setTimeout(() => {
+                    setLoading(false);
+                  }, 300); // adjust delay if needed
+                }}
                 placeholder="Search Apps"
                 className="pl-10 placeholder:text-gray-400 w-full rounded-lg border border-gray-50 py-3 px-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
               />
@@ -66,7 +76,12 @@ const EveryApps = () => {
       </div>
 
       {/* Apps Grid */}
-      {filtered.length === 0 ? (
+      {loading ? (
+        <div className="py-20 text-center text-purple-500 font-semibold">
+          <i className="fa-solid fa-spinner animate-spin text-2xl"></i>
+          <p className="mt-2">Searching apps...</p>
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="py-20 text-center text-gray-500">No App Found</div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
