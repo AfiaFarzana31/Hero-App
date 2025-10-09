@@ -34,70 +34,72 @@ const MyInstallation = () => {
         </p>
       </header>
 
-      <div className="flex justify-between">
-        {" "}
-        <div className="text-gray-700 font-semibold mb-4">
+      {/* Top Bar */}
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+        <div className="text-gray-700 font-semibold">
           <span className="text-xl">{installedApps.length}</span>
           <span className="ml-2 text-lg text-black-500">Apps Found</span>
         </div>
-        {/* Sort Dropdown */}
-        <div className="flex justify-end mb-6">
+        <div>
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value)}
             className="border border-gray-300 rounded px-4 py-2 text-sm focus:ring-2 focus:ring-purple-300"
           >
-            <option value="high">Sort by size: High-Low</option>
-            <option value="low">Sort by size: Low-High</option>
+            <option value="high">Sort by Size: High-Low</option>
+            <option value="low">Sort by Size: Low-High</option>
           </select>
         </div>
       </div>
 
-      {/* Installed Apps Grid */}
+      {/* Installed Apps List */}
       {sortedApps.length === 0 ? (
         <div className="text-center text-gray-500 py-20">
           No apps installed.
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="space-y-6">
           {sortedApps.map((app) => (
             <div
               key={app.id}
-              className="bg-white rounded-xl shadow-md p-5 flex flex-col justify-between hover:shadow-lg transition"
+              className="bg-white rounded-xl shadow-md p-4 flex items-center justify-between hover:shadow-lg transition"
             >
+              {/* App Image */}
               <img
                 src={app.image}
                 alt={app.title}
-                className="w-full h-32 object-contain mb-4"
+                className="w-24 h-24 object-contain bg-gray-100 rounded-lg p-2"
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.src = "/assets/placeholder.png";
                 }}
               />
-              <h3 className="text-lg font-semibold text-gray-800 text-center mb-2">
-                {app.title}
-              </h3>
 
-              {/* Stats Row */}
-              <div className="flex items-center justify-between text-sm text-gray-600 mt-2">
-                <span className="flex items-center gap-1">
-                  <i className="fa-solid fa-download text-green-600"></i>
-                  {formatNumberShort(app.downloads)}
-                </span>
-                <span className="flex items-center gap-1">
-                  <i className="fa-solid fa-star text-yellow-500"></i>
-                  {app.ratingAvg.toFixed(1)}
-                </span>
-                <span className="flex items-center gap-1">
-                  <i className="fa-solid fa-file text-purple-500"></i>
-                  {app.size} MB
-                </span>
+              {/* App Info */}
+              <div className="flex-1 px-6">
+                <h3 className="text-lg font-semibold text-gray-800 mb-1">
+                  {app.title}
+                </h3>
+                <div className="flex gap-6 text-sm text-gray-600 font-medium">
+                  <span className="flex items-center gap-1">
+                    <i className="fa-solid fa-download text-green-600"></i>
+                    {formatNumberShort(app.downloads)}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <i className="fa-solid fa-star text-yellow-500"></i>
+                    {app.ratingAvg.toFixed(1)}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <i className="fa-solid fa-file text-purple-500"></i>
+                    {app.size} MB
+                  </span>
+                </div>
               </div>
 
               {/* Uninstall Button */}
               <button
                 onClick={() => handleUninstall(app.id, app.title)}
-                className="mt-4 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-full text-sm font-semibold"
+                className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-xl text-sm font-semibold"
               >
                 Uninstall
               </button>
