@@ -1,4 +1,3 @@
-// src/hooks/useInstalledApps.js
 import { useState, useEffect } from "react";
 
 export const useInstalledApps = () => {

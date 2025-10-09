@@ -24,7 +24,7 @@ const MyInstallation = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-      {/* Header */}
+      {/* Header section*/}
       <header className="mb-8 text-center">
         <h1 className="text-3xl font-bold text-gray-800">
           Your Installed Apps
@@ -34,7 +34,7 @@ const MyInstallation = () => {
         </p>
       </header>
 
-      {/* Top Bar */}
+      {/* Top section */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
         <div className="text-gray-700 font-semibold">
           <span className="text-xl">{installedApps.length}</span>
@@ -52,7 +52,7 @@ const MyInstallation = () => {
         </div>
       </div>
 
-      {/* Installed Apps List */}
+      {/* Installed apps list part */}
       {sortedApps.length === 0 ? (
         <div className="text-center text-gray-500 py-20">
           No apps installed.
@@ -64,7 +64,7 @@ const MyInstallation = () => {
               key={app.id}
               className="bg-white rounded-xl shadow-md p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 hover:shadow-lg transition"
             >
-              {/* App Image */}
+              {/* App image part */}
               <img
                 src={app.image}
                 alt={app.title}
@@ -75,7 +75,7 @@ const MyInstallation = () => {
                 }}
               />
 
-              {/* App Info */}
+              {/* App info part */}
               <div className="flex-1 text-center sm:text-left px-2 sm:px-6">
                 <h3 className="text-lg font-semibold text-gray-800 mb-1">
                   {app.title}
@@ -96,11 +96,11 @@ const MyInstallation = () => {
                 </div>
               </div>
 
-              {/* Uninstall Button */}
+              {/* Uninstall button */}
               <div className="text-center sm:text-right">
                 <button
                   onClick={() => handleUninstall(app.id, app.title)}
-                  className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-xl text-sm font-semibold w-full sm:w-auto"
+                  className="btn bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-1/2 text-sm font-semibold w-full sm:w-auto"
                 >
                   Uninstall
                 </button>

@@ -1,12 +1,10 @@
-# 🚀 HERO.IO
+# 🚀 TapNest
 
 ## 📝 Description
 
-**HERO.IO** is a modern, responsive web application designed to showcase and manage trending apps in the market. It features a sleek dashboard where users can explore, install, and uninstall apps with real-time feedback and dynamic visual indicators. Built with pixel-perfect design fidelity, HERO.IO emphasizes performance, usability, and aesthetic consistency across devices.
+**TapNest** is a modern, responsive web application designed to showcase and manage trending apps in the market. It features a sleek dashboard where users can explore, install, and uninstall apps with real-time feedback and dynamic visual indicators. Built with pixel-perfect design fidelity, TapNest emphasizes performance, usability, and aesthetic consistency across devices.
 
-Whether you're browsing productivity tools, social platforms, or creative utilities, HERO.IO delivers a seamless experience with intuitive navigation, smart sorting, and interactive UI elements. It’s optimized for both desktop and mobile, ensuring accessibility and engagement for every user.
-
----
+Whether we're browsing productivity tools, social platforms, or creative utilities, TapNest delivers a seamless experience with intuitive navigation, smart sorting, and interactive UI elements. It’s optimized for both desktop and mobile, ensuring accessibility and engagement for every user.
 
 ## 🛠️ Technologies Used
 
@@ -34,4 +32,4 @@ Whether you're browsing productivity tools, social platforms, or creative utilit
 
 ## 📱 Responsive Design
 
-HERO.IO is fully responsive, adapting seamlessly to mobile, tablet, and desktop screens. Layouts are optimized using Tailwind’s breakpoint utilities, ensuring consistent spacing, alignment, and readability across all devices.
+TapNest is fully responsive, adapting seamlessly to mobile, tablet, and desktop screens. Layouts are optimized using Tailwind’s breakpoint utilities, ensuring consistent spacing, alignment, and readability across all devices.

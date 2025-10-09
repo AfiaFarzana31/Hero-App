@@ -35,7 +35,7 @@ const EveryApps = () => {
         </p>
       </header>
 
-      {/* Search + States */}
+      {/* Search and States section */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
         <div className="text-gray-700 font-semibold">
           <span className="text-xl">({appsData.length})</span>
@@ -54,10 +54,9 @@ const EveryApps = () => {
                   setQ(value);
                   setLoading(true);
 
-                  // Simulate async filtering delay
                   setTimeout(() => {
                     setLoading(false);
-                  }, 300); // adjust delay if needed
+                  }, 300);
                 }}
                 placeholder="Search Apps"
                 className="pl-10 placeholder:text-gray-400 w-full rounded-lg border border-gray-50 py-3 px-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
@@ -75,7 +74,7 @@ const EveryApps = () => {
         </div>
       </div>
 
-      {/* Apps Grid */}
+      {/* Apps section */}
       {loading ? (
         <div className="py-20 text-center text-purple-500 font-semibold">
           <i className="fa-solid fa-spinner animate-spin text-2xl"></i>

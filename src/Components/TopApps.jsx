@@ -17,7 +17,7 @@ const TopApps = () => {
         Explore All Trending Apps on the Market developed by us.
       </p>
 
-      {/* Grid */}
+      {/* Apps showing section */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
         {topApps.map((app) => (
           <div
@@ -38,13 +38,13 @@ const TopApps = () => {
               {app.title}
             </h3>
             <div className="flex justify-between items-center mt-4">
-              {/* Downloads */}
+              {/* Downloads part*/}
               <div className="flex items-center gap-2 bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-semibold">
                 <i className="fa-solid fa-download"></i>
                 {formatNumberShort(app.reviews)}
               </div>
 
-              {/* Rating */}
+              {/* Rating part */}
               <div className="flex items-center gap-2 bg-orange-100 text-orange-500 px-3 py-1 rounded-full text-sm font-semibold">
                 <i className="fa-solid fa-star"></i>
                 {app.ratingAvg.toFixed(1)}
@@ -54,7 +54,7 @@ const TopApps = () => {
         ))}
       </div>
 
-      {/* Show All Button */}
+      {/* Button part */}
       <button
         onClick={() => navigate("/apps")}
         className="mt-10 btn bg-gradient-to-br from-purple-700 to-purple-400 gap-2 hover:bg-purple-700 text-white font-semibold  py-2 px-6 transition"

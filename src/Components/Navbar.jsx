@@ -47,7 +47,7 @@ const Navbar = () => {
           <span>
             <img src={logo} alt="Hero Logo" className="h-6 w-auto" />
           </span>
-          HERO.IO
+          TapNest
         </a>
       </div>
       <div className="navbar-center hidden lg:flex">

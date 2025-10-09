@@ -22,7 +22,7 @@ const formatNumberShort = (n) => {
   return `${n}`;
 };
 
-// ✅ Reusable Install Button
+// Install Button
 const InstallButton = ({ app }) => {
   const { installApp, isInstalled } = useInstalledApps();
 
@@ -37,11 +37,11 @@ const InstallButton = ({ app }) => {
       disabled={isInstalled(app.id)}
       className={`mt-4 px-6 py-2 font-semibold transition ${
         isInstalled(app.id)
-          ? "bg-gray-400 text-white cursor-not-allowed"
-          : "btn bg-gradient-to-br from-purple-700 to-purple-400 gap-2 hover:bg-purple-700 text-white font-semibold rounded-1/2  py-2 px-6 transition"
+          ? "btn bg-gray-400 text-white cursor-not-allowed"
+          : "btn bg-green-500 hover:bg-green-600 gap-2 text-white font-semibold rounded-1/2 py-2 px-6 transition"
       }`}
     >
-      <div className="">
+      <div className="gap-2">
         <span>{isInstalled(app.id) ? "Installed" : "Install Now"}</span>
         <span className="text-sm text-white/80">({app.size} MB)</span>
       </div>
@@ -49,7 +49,7 @@ const InstallButton = ({ app }) => {
   );
 };
 
-// ✅ Main Details Component
+// Main Details
 const Details = () => {
   const { id } = useParams();
   const app = appsData.find((a) => a.id === parseInt(id));
@@ -59,7 +59,7 @@ const Details = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
-      {/* App Info */}
+      {/* App info section */}
       <div className="flex flex-col md:flex-row gap-8 items-start mb-10">
         <img
           src={app.image}
@@ -111,24 +111,30 @@ const Details = () => {
         </div>
       </div>
 
-      {/* Review Chart */}
+      {/* Review Chart section*/}
       <div className="mb-10">
         <h2 className="text-xl font-bold text-gray-800 mb-4">Ratings</h2>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart
+            layout="vertical"
             data={app.ratings}
-            margin={{ top: 10, right: 30, left: 0, bottom: 5 }}
+            margin={{ top: 10, right: 30, left: 40, bottom: 5 }}
           >
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis />
+            <XAxis type="number" />
+            <YAxis dataKey="name" type="category" />
             <Tooltip />
-            <Bar dataKey="count" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+            <Bar
+              dataKey="count"
+              fill="#f97316"
+              radius={[0, 4, 4, 0]}
+              barSize={20}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
-      {/* Description */}
+      {/* Description section*/}
       <div>
         <h2 className="text-xl font-bold text-gray-800 mb-4">Description</h2>
         <p className="text-gray-700 leading-relaxed text-sm md:text-base">
@@ -136,7 +142,7 @@ const Details = () => {
         </p>
       </div>
 
-      {/* Toast Container */}
+      {/* Toast container section */}
       <ToastContainer />
     </div>
   );
