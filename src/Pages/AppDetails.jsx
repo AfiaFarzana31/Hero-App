@@ -1,7 +1,7 @@
 import React from "react";
 import Details from "../Components/Details";
 
-const Appdetails = () => {
+const AppDetails = () => {
   return (
     <div>
       {" "}
@@ -9,4 +9,4 @@ const Appdetails = () => {
     </div>
   );
 };
-export default Appdetails;
+export default AppDetails;
