@@ -30,13 +30,28 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 font-semibold rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <a onClick={() => navigate("/")}>Home</a>
+              <a
+                onClick={() => navigate("/")}
+                className="hover:text-purple-600 transition-colors"
+              >
+                Home
+              </a>
             </li>
             <li>
-              <a onClick={() => navigate("/apps")}>Apps</a>
+              <a
+                onClick={() => navigate("/apps")}
+                className="hover:text-purple-600 transition-colors"
+              >
+                Apps
+              </a>
             </li>
             <li>
-              <a onClick={() => navigate("/installation")}>Installation</a>
+              <a
+                onClick={() => navigate("/installation")}
+                className="hover:text-purple-600 transition-colors"
+              >
+                Installation
+              </a>
             </li>
           </ul>
         </div>
@@ -53,13 +68,28 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal font-semibold px-1">
           <li>
-            <a onClick={() => navigate("/")}>Home</a>
+            <a
+              onClick={() => navigate("/")}
+              className="hover:text-purple-600 transition-colors"
+            >
+              Home
+            </a>
           </li>
           <li>
-            <a onClick={() => navigate("/apps")}>Apps</a>
+            <a
+              onClick={() => navigate("/apps")}
+              className="hover:text-purple-600 transition-colors"
+            >
+              Apps
+            </a>
           </li>
           <li>
-            <a onClick={() => navigate("/installation")}>Installation</a>
+            <a
+              onClick={() => navigate("/installation")}
+              className="hover:text-purple-600 transition-colors"
+            >
+              Installation
+            </a>
           </li>
         </ul>
       </div>
